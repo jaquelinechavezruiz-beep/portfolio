@@ -21,3 +21,18 @@
 - Key numbers on the cards are copied from your brief; I did not verify them against the project data.
 - On phones the 4-photo strip shows as 2×2 (single column would make it very tall); all other grids are one column.
 - Project and Beyond pages are placeholders until later rounds.
+
+## Round 2 — 2026-12-12
+
+**What was asked:** (1) fix "Spielbound" → "Spellbound" and search the repo for the same typo; (2) build the real page for project 01, College-Town Home Sales; (3) shorter photo frames on phones.
+
+**What changed**
+- Typo fixed in `index.html` and `beyond/concerts.html`. A repo-wide search found no other occurrences.
+- `projects/college-town-home-sales.html`: full page with the provided text (eyebrow, tags, two buttons, The project, What I did, three Key findings cards, What I learned), two 16:10 screenshot placeholders (TODO comments), data credit, back links at top and bottom and a "Next project: 02" link. No facts were added beyond your text.
+- `assets/css/style.css`: new styles for buttons, tags, stat cards and screenshot frames; under 640px the home photo-strip frames are 4:3 instead of 3:4 (desktop unchanged).
+
+**Things to check**
+- The two buttons open your live site and repo in a new tab. I did not check that those URLs load.
+- The "Next project: 02" link goes to the 02 placeholder page for now.
+- Screenshots are placeholders; add images later (see the TODOs).
+- The "03" count next to Key findings is decorative, matching the other section titles.

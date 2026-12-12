@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CMS hospital ratings across US counties · Jaqueline Chavez Ruiz</title>
-<meta name="description" content="CMS hospital ratings across US counties: page coming soon.">
+<title>How do CMS hospital ratings vary across US counties? · Jaqueline Chavez Ruiz</title>
+<meta name="description" content="A star-schema data warehouse from four public U.S. government sources, used to compare CMS hospital ratings across US counties.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="stylesheet" href="../assets/css/style.css?v=3">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
@@ -30,26 +30,139 @@
   </div>
 </header>
 <main id="main">
-<div class="wrap page">
-  <p class="eyebrow">02 · BADM 554 · SQL warehouse</p>
-  <h1>CMS hospital ratings across US counties</h1>
-  <div class="placeholder-box" style="--bar: var(--d2)">
-    <p class="key"><strong>3.44★</strong><span>in counties under 5% uninsured</span></p>
-    <p>This page is a placeholder. The full write-up is coming in a later round.</p>
-    <!-- TODO (next rounds): fill in this page's content. -->
-  </div>
-  <a class="back" href="../index.html">← Back to home</a>
-  <section class="connect" aria-labelledby="connect-title">
-  <h2 id="connect-title">Let's connect</h2>
-  <ul>
-    <li><a href="https://www.linkedin.com/in/jaqueline-ch%C3%A1vez-ruiz-627b50160/" rel="noopener">LinkedIn</a></li>
-    <li><a href="mailto:jc219@illinois.edu">jc219@illinois.edu</a></li>
+<div class="wrap page project-page">
+  <a class="back back-top" href="../index.html#projects">← Back to all projects</a>
+  <p class="eyebrow">Project 02 · BADM 554 Enterprise Database Management · Team project</p>
+  <h1 class="title-long">How do CMS hospital ratings vary across US counties?</h1>
+  <ul class="chips tags" aria-label="Project tags">
+    <li>Team project</li><li>SQL</li><li>DuckDB</li><li>BigQuery</li><li>Python</li><li>Star schema</li>
   </ul>
-</section>
 
+  <section class="block" aria-labelledby="question-title" style="margin-top:32px">
+    <h2 id="question-title">The question</h2>
+    <p>For a Health System Strategic Planning Manager: how do CMS hospital ratings vary across counties with different health, hospital resource and insurance coverage conditions? We built a small data warehouse from four public U.S. government sources and compared county-level hospital ratings with each condition.</p>
+  </section>
+
+  <section class="block" aria-labelledby="data-title">
+    <h2 id="data-title">The data</h2>
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Data sources (scrollable table)">
+      <table>
+        <thead><tr><th scope="col">Source</th><th scope="col">Agency</th><th scope="col">What it adds</th><th scope="col">Year</th></tr></thead>
+        <tbody>
+          <tr><td>Hospital General Information</td><td>Centers for Medicare &amp; Medicaid Services (CMS)</td><td>hospital star ratings</td><td>2023</td></tr>
+          <tr><td>PLACES county health estimates</td><td>CDC</td><td>age-adjusted annual checkup rate</td><td>2023</td></tr>
+          <tr><td>Area Health Resources Files (AHRF)</td><td>HRSA</td><td>hospital counts</td><td>2020 and 2021</td></tr>
+          <tr><td>Small Area Health Insurance Estimates (SAHIE)</td><td>U.S. Census Bureau</td><td>insured and uninsured counts</td><td>2023</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="wh-title">
+    <h2 id="wh-title">The warehouse</h2>
+    <p>A star schema at one row per county per year.</p>
+    <div class="schema" role="group" aria-label="Star schema diagram: DIM_COUNTY and DIM_YEAR both connect to FACT_COUNTY_YEAR">
+      <div class="schema-box dim">
+        <h3>DIM_COUNTY</h3>
+        <ul>
+          <li><code>county_fips</code><span class="key">PK</span></li>
+          <li><code>county_name</code></li>
+          <li><code>state_abbr</code></li>
+        </ul>
+      </div>
+      <div class="schema-link" aria-hidden="true"></div>
+      <div class="schema-box fact">
+        <h3>FACT_COUNTY_YEAR</h3>
+        <ul class="cols">
+          <li><code>county_fips</code><span class="key">PK, FK</span></li>
+          <li><code>year</code><span class="key">PK, FK</span></li>
+          <li><code>cms_hospital_count</code></li>
+          <li><code>cms_rated_hospital_count</code></li>
+          <li><code>cms_unrated_hospital_count</code></li>
+          <li><code>cms_1_star_count … cms_5_star_count</code></li>
+          <li><code>avg_hospital_rating</code></li>
+          <li><code>ahrf_hospital_count</code></li>
+          <li><code>annual_checkup_pct_ageadj</code></li>
+          <li><code>total_pop_in_group</code></li>
+          <li><code>num_insured</code></li>
+          <li><code>num_uninsured</code></li>
+          <li><code>pct_uninsured</code></li>
+        </ul>
+      </div>
+      <div class="schema-link" aria-hidden="true"></div>
+      <div class="schema-box dim">
+        <h3>DIM_YEAR</h3>
+        <ul>
+          <li><code>year</code><span class="key">PK</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="stat-grid">
+      <article class="stat-card"><p class="stat-num">9,630</p><p class="stat-text">rows in FACT_COUNTY_YEAR</p></article>
+      <article class="stat-card"><p class="stat-num">3,240</p><p class="stat-text">counties in DIM_COUNTY</p></article>
+      <article class="stat-card"><p class="stat-num">0</p><p class="stat-text">duplicate or missing keys</p></article>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="answer-title">
+    <h2 id="answer-title">The answer</h2>
+    <p>In 2023, counties where fewer than 5% of residents are uninsured had a hospital-weighted average rating of 3.44 stars, compared with 3.12 stars in counties where 10% to under 20% are uninsured: a 0.32-star gap. This is an association, not a cause.</p>
+    <div class="chart-box" style="margin-top:20px">
+      <canvas id="rating-chart" role="img" aria-label="Bar chart of weighted average CMS hospital rating by share of residents uninsured, 2023. 0 to 5 percent: 3.44 stars, 302 hospitals. 5 to 10: 3.22, 1,610. 10 to 15: 3.12, 854. 15 to 20: 3.12, 163. 20 to 25: 3.26, 81. 25 to 30: 3.42, 12. 30 plus: 4.00, 2."></canvas>
+    </div>
+    <p class="chart-note">The last two bands have only 14 rated hospitals in total, so their averages are not reliable.</p>
+    <div class="callout">
+      <p class="eyebrow">Recommendation</p>
+      <p>Start quality-review conversations with hospitals in counties where 10% to under 20% of residents are uninsured.</p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="part-title">
+    <h2 id="part-title">My part</h2>
+    <ul>
+      <li>Built the AHRF (hospital counts, 2020 and 2021) and SAHIE (insurance, 2023) pipeline that feeds the warehouse.</li>
+      <li>Wrote the stakeholder query and the main finding, "Higher ratings where fewer are uninsured", with the recommendation.</li>
+      <li>Did the BigQuery cost and performance analysis: reading only the 4 needed columns instead of SELECT * cut bytes processed from 555,966 to 134,336 (−75.8%). We chose no partitioning or clustering because the table is only about 0.56 MB.</li>
+      <li>Wrote the team README and submitted the milestone.</li>
+    </ul>
+    <pre class="code-block" tabindex="0" aria-label="BigQuery SQL query (scrollable)"><code>SELECT CAST(FLOOR(pct_uninsured / 5) * 5 AS INT64) AS uninsured_band_pct,
+       COUNT(*) AS counties,
+       SUM(cms_rated_hospital_count) AS rated_hospitals,
+       ROUND(SUM(avg_hospital_rating * cms_rated_hospital_count) / SUM(cms_rated_hospital_count), 2) AS weighted_avg_rating
+FROM `m6_team09.FACT_COUNTY_YEAR`
+WHERE year = 2023 AND cms_rated_hospital_count &gt; 0 AND pct_uninsured IS NOT NULL
+GROUP BY uninsured_band_pct
+ORDER BY uninsured_band_pct;</code></pre>
+    <p class="small-note">Weighted by each county's number of rated hospitals, because our design does not allow an unweighted average of county averages.</p>
+  </section>
+
+  <section class="block" aria-labelledby="team-title">
+    <h2 id="team-title">Team and credits</h2>
+    <p>Team Mango (AN2 Team 09): Hwee Hong Chia (CMS pipeline: matched hospitals to counties and aggregated ratings; data contract), Hongyi He (CDC PLACES pipeline; integrator: built and validated the warehouse and loaded it into BigQuery), and me (above).</p>
+  </section>
+
+  <section class="block" aria-labelledby="limits-title">
+    <h2 id="limits-title">Limits</h2>
+    <ul>
+      <li>Sources cover different years, so hospital resources (AHRF 2020–2021) can't be compared with 2023 ratings in the same year.</li>
+      <li>201 hospitals that couldn't be matched to one county were excluded.</li>
+      <li>County conditions describe residents, not each hospital's patients.</li>
+      <li>The CMS reporting year is labeled 2023 but not yet confirmed by source metadata.</li>
+    </ul>
+  </section>
+
+  <p class="fine-print">The team used ChatGPT and Claude to help draft code, checks and documentation; every number was checked against the warehouse.</p>
+
+  <nav class="page-nav" aria-label="Project navigation">
+    <a class="back" href="college-town-home-sales.html">← Previous: 01 College-Town Home Sales</a>
+    <a class="back" href="../index.html#projects">Back to all projects</a>
+    <a class="back" href="oil-price-shocks.html">Next project: 03 Oil price shocks →</a>
+  </nav>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap"><p>© 2026 Jaqueline Chavez Ruiz · MS in Business Analytics, University of Illinois</p></div></footer>
-<script src="../assets/js/site.js"></script>
+<script src="../assets/js/vendor/chart.umd.js?v=3"></script>
+<script src="../assets/js/rating-chart.js?v=3"></script>
+<script src="../assets/js/site.js?v=3"></script>
 </body>
 </html>

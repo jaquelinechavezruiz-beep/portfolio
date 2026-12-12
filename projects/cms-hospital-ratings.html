@@ -73,14 +73,19 @@
       <div class="schema-link" aria-hidden="true"></div>
       <div class="schema-box fact">
         <h3>FACT_COUNTY_YEAR</h3>
-        <ul>
+        <ul class="cols">
           <li><code>county_fips</code><span class="key">PK, FK</span></li>
           <li><code>year</code><span class="key">PK, FK</span></li>
-          <li><span class="desc">CMS hospital counts and star counts</span></li>
+          <li><code>cms_hospital_count</code></li>
+          <li><code>cms_rated_hospital_count</code></li>
+          <li><code>cms_unrated_hospital_count</code></li>
+          <li><code>cms_1_star_count … cms_5_star_count</code></li>
           <li><code>avg_hospital_rating</code></li>
           <li><code>ahrf_hospital_count</code></li>
           <li><code>annual_checkup_pct_ageadj</code></li>
-          <li><span class="desc">SAHIE population, insured, uninsured</span></li>
+          <li><code>total_pop_in_group</code></li>
+          <li><code>num_insured</code></li>
+          <li><code>num_uninsured</code></li>
           <li><code>pct_uninsured</code></li>
         </ul>
       </div>
@@ -124,7 +129,7 @@
        COUNT(*) AS counties,
        SUM(cms_rated_hospital_count) AS rated_hospitals,
        ROUND(SUM(avg_hospital_rating * cms_rated_hospital_count) / SUM(cms_rated_hospital_count), 2) AS weighted_avg_rating
-FROM `badm554-2026fall-hongyihe.m6_team09.FACT_COUNTY_YEAR`
+FROM `m6_team09.FACT_COUNTY_YEAR`
 WHERE year = 2023 AND cms_rated_hospital_count &gt; 0 AND pct_uninsured IS NOT NULL
 GROUP BY uninsured_band_pct
 ORDER BY uninsured_band_pct;</code></pre>

@@ -48,6 +48,5 @@
 
 **Things to check**
 - All numbers, names and the SQL were typed from your message; please proofread them against your source.
-- In the schema box, three rows are descriptions rather than column names ("CMS hospital counts and star counts", "SAHIE population, insured, uninsured"), because you did not give exact column names for them. The SQL block mentions `cms_rated_hospital_count`, which I left out of the box. Tell me if you want the real names listed.
+- Follow-up (before merge): FACT_COUNTY_YEAR now lists the exact column names you gave (two columns inside the box on desktop, one column on phones), and the SQL uses `m6_team09.FACT_COUNTY_YEAR` without the project id. `cms_1_star_count … cms_5_star_count` is shown as one row, as in your message.
 - The diagram's connector lines show the links only; they do not show one-to-many symbols.
-- The SQL block contains the project and dataset id from your query (`badm554-2026fall-hongyihe.m6_team09`). It reveals a teammate's username in the id; remove it if you prefer.

@@ -159,3 +159,20 @@
 - Only the home page and About have a "Let's connect" block; the other pages' footers have only the copyright line. I did not add one.
 - Justified text on desktop: look for loose lines in narrow columns (Travel/Concerts text beside photos).
 - Icon colours in dark mode, and the About card on a phone.
+
+## Round 10 — 2026-12-13 (home page layout)
+
+**What was asked:** new home layout from the user's mockup: no photo strip, a travel photo band, a "Beyond the classroom" photo gallery, and heading lines on project pages as wide as the text.
+
+**What changed**
+- Home hero: the 4-photo strip is removed; the page starts with the eyebrow, name and tagline (text unchanged).
+- New travel band after the projects: card with "Travel · 05 places", "From Champaign to the East Coast", a link to the Travel page and 5 photos (same alt text as the Travel page). Desktop 5 in a row; tablet 3 + 2; phone a horizontal scroll-snap row (the row is keyboard focusable and labelled).
+- "Beyond the classroom": the 3 cards became a gallery of photo tiles (Travel big on the left, Concerts and First semester stacked on the right; one column on phones). White title, number and description sit on a dark gradient; I tested it on an all-white image and the text stays on dark.
+- Project pages: section heading lines now stop at the text width (46rem). Stat cards, charts and tables stay full width.
+- CSS version `?v=7`; removed the unused strip and card styles.
+
+**Things to check**
+- The travel link wraps below the heading on tablet and phone (it sits on the right on desktop).
+- Tile photo crops (Chicago riverfront is portrait in a wide tile).
+- Tab to the new links for the focus outline; in dark mode the tiles look the same as in light mode.
+- The home page is now longer on phones (the band, then the stacked tiles).

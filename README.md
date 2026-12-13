@@ -61,4 +61,4 @@ I planned the site and its content, wrote the prompts, reviewed every pull reque
 
 ## Privacy
 
-There is no resume, phone number or home address in this repo. The photos show places, not identifiable people.
+There is no resume, phone number or home address in this repo. The photos are of places and of public performances taken from the audience; there are no close-up photos of other people.

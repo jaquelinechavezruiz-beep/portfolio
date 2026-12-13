@@ -219,5 +219,5 @@
 **Things to check**
 - Project 01's course (ACCY 593) is from its page text; page 01 has no course credit line, only a data credit.
 - Credits copy the names and sources on the project pages. Page 02 lists four sources in a table and page 03 lists data tools; the README shortens them.
-- "Photos show places, not identifiable people" is your wording; the Brooklyn Bridge photo has small, distant walkers.
+- The privacy sentence about photos is your wording (places and public performances taken from the audience; no close-ups of other people).
 - The live link was not opened from here (the network allows only some hosts), so please click it once.

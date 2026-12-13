@@ -487,3 +487,10 @@ h1, h2, h3, .display {
   .essay p { font-size: 1.0625rem; }
 }
 .post-title.long { font-size: clamp(2.8rem, 9vw, 5.2rem) !important; }
+
+/* ---- Photos inside frames ---- */
+.frame.has-photo img { object-fit: cover; object-position: center; }
+.frame.has-photo { background: var(--card); }
+.frame.has-photo::before { display: none; }
+.frame.contain img { object-fit: contain; }
+.frame.contain { background: var(--card); }

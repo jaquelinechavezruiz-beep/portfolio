@@ -176,3 +176,19 @@
 - Tile photo crops (Chicago riverfront is portrait in a wide tile).
 - Tab to the new links for the focus outline; in dark mode the tiles look the same as in light mode.
 - The home page is now longer on phones (the band, then the stacked tiles).
+
+## Round 11 — 2026-12-13 (design fixes)
+
+**What was asked:** one-line tagline, remove section counters, full-width paragraphs on every page, and merge the home travel band into "Beyond the classroom".
+
+**What changed**
+- Home tagline: max-width 34rem → 60rem (one line on desktop at 1280px; wraps on tablet and phone).
+- Section counters "06" and "03" removed from the home headings. They were the only counters left (earlier rounds removed the project-page ones). Card numbers and eyebrows are unchanged.
+- Text width: removed every narrow `max-width` on paragraphs (project blocks, callouts, notes, credit lines, steps, comparison, subtitle, post intro, Travel/Concerts text, first-semester essay). Paragraphs now fill the content column, still justified and left-aligned under 640px. The Round 10 shorter heading lines are undone.
+- Home: the travel band moved inside "Beyond the classroom" as the first block (its heading is now an h3 with the same look); the Travel tile is removed; Concerts and First semester are two equal tiles (stacked on phones). Order: hero → Data projects → Beyond the classroom → Let's connect.
+- CSS `?v=8`.
+
+**Things to check**
+- The About text column keeps its 53ch width from Round 9 (about 70 characters, next to the side card), so it is the one place that is not full width.
+- Long lines on wide desktop screens: paragraphs on project pages are now about 130 characters wide.
+- On Travel and Concerts, text and heading line match the text column next to the photos.

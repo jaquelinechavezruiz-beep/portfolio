@@ -529,7 +529,6 @@ h1, h2, h3, .display {
 .tile h3 a { color: #fff; text-decoration: none; }
 .tile h3 a::after { content: ""; position: absolute; inset: 0; }
 .tile:hover h3 a { text-decoration: underline; text-decoration-thickness: 2px; }
-.tile .num { font-size: 1.9rem; color: #fff; }
 .tile p { margin: 2px 0 0; font-size: 0.8125rem; color: #fff; max-width: 44ch; }
 .tile:focus-within { outline: 3px solid var(--focus); outline-offset: 3px; }
 .tile a:focus-visible { outline: none; }

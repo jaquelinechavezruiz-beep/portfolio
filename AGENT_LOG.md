@@ -207,3 +207,17 @@
 **Things to check**
 - Search the tab titles of each page for "Chávez".
 - If you share the site on a platform that shows its own preview, it may keep the old name for a while.
+
+## Round 13 — 2026-12-13 (final README)
+
+**What was asked:** rewrite README.md as the front page of the repo.
+
+**What changed**
+- `README.md`: title, one-line description, live link, the 6 projects (course, individual or team) and the 3 Beyond pages, how it was built with a table of Rounds 1–13 (from this log), your role, credits and a privacy note.
+- Nothing else in the repo changed.
+
+**Things to check**
+- Project 01's course (ACCY 593) is from its page text; page 01 has no course credit line, only a data credit.
+- Credits copy the names and sources on the project pages. Page 02 lists four sources in a table and page 03 lists data tools; the README shortens them.
+- "Photos show places, not identifiable people" is your wording; the Brooklyn Bridge photo has small, distant walkers.
+- The live link was not opened from here (the network allows only some hosts), so please click it once.

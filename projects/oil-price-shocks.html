@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=4">
+<link rel="stylesheet" href="../assets/css/style.css?v=5">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
@@ -29,17 +29,17 @@
     </nav>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="wrap page project-page">
   <a class="back back-top" href="../index.html#projects">← Back to all projects</a>
   <p class="eyebrow">Project 03 · BDI 513 Data Storytelling · Team project</p>
-  <h1 class="title-long">Oil price shocks: Amazon vs. Walmart</h1>
+  <h1>Oil price shocks: Amazon vs. Walmart</h1>
   <p class="subtitle">Who is more exposed to oil-price risk in the 2026 US–Iran war?</p>
   <ul class="chips tags" aria-label="Project tags">
     <li>Team project</li><li>Event study</li><li>Regression</li><li>Mathematica</li><li>Excel</li><li>FRED</li>
   </ul>
 
-  <section class="block" aria-labelledby="question-title" style="margin-top:32px">
+  <section class="block" aria-labelledby="question-title">
     <h2 id="question-title">The question</h2>
     <p>When fuel prices spiked after the US–Iran war began (February 2026), was Amazon or Walmart better positioned, and why? Our hypothesis: Amazon is less affected, because AWS profit doesn't depend on fuel, while Walmart is hit twice (its trucks cost more, and shoppers pay more to drive to its stores).</p>
   </section>
@@ -63,8 +63,8 @@
       <article class="stat-card"><p class="stat-num">+1.89%</p><p class="stat-text">Walmart's average CAR</p></article>
       <article class="stat-card"><p class="stat-num">−3.12 pp</p><p class="stat-text">average gap (t = −1.63, p = 0.15, not significant at 5%)</p></article>
     </div>
-    <p style="margin-top:20px">Amazon did worse than Walmart in 6 of 8 shocks, but with only 8 shocks the gap isn't statistically significant.</p>
-    <figure class="figure-frame" style="max-width:760px">
+    <p>Amazon did worse than Walmart in 6 of 8 shocks, but with only 8 shocks the gap isn't statistically significant.</p>
+    <figure class="figure-frame">
       <div class="frame contain has-photo" style="aspect-ratio: 1312 / 784"><img src="../assets/img/projects/car-path.png" alt="Chart of the average CAR path around the 8 oil shocks, Day −1 to +5" width="1312" height="784" loading="lazy" decoding="async"></div>
       <figcaption>Average CAR path around the 8 oil shocks, Day −1 to +5. Chart from our team's final presentation.</figcaption>
     </figure>
@@ -94,7 +94,7 @@
 
   <section class="block" aria-labelledby="answer-title">
     <h2 id="answer-title">Our answer</h2>
-    <div class="callout" style="margin-top:0">
+    <div class="callout">
       <p>Amazon's oil-shock gap is a beta story, not an AWS story. Oil spikes pulled the whole market down, Amazon moves about 1.3× the market, and Walmart barely moved with it. Once each stock's own market beta is removed, no oil effect is left. During the war, Walmart was in the better position.</p>
     </div>
   </section>
@@ -102,7 +102,7 @@
   <section class="block" aria-labelledby="part-title">
     <h2 id="part-title">My part</h2>
     <p>I led the verification. I independently recomputed the 15 key numbers behind our conclusion in Excel, using different sources (FRED, Yahoo Finance, SEC EDGAR): stock and oil prices, AWS's share in 2022 and 2023, the shock rule (Mar 5: WTI +26.9%), the CAR for event 1 and both t-tests, and the 5 regression betas. All 15 matched.</p>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Verification checks (scrollable table)" style="margin-top:16px">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Verification checks (scrollable table)">
       <table>
         <thead><tr><th scope="col">Step</th><th scope="col">Number checked</th><th scope="col">Source/tool</th><th scope="col">Result</th></tr></thead>
         <tbody>
@@ -114,7 +114,7 @@
         </tbody>
       </table>
     </div>
-    <p class="small-note" style="margin-top:12px">What the team learned from the checks: Walmart pays dividends, so adjusted and unadjusted prices differ slightly; daily returns barely change, so the results hold.</p>
+    <p class="small-note">What the team learned from the checks: Walmart pays dividends, so adjusted and unadjusted prices differ slightly; daily returns barely change, so the results hold.</p>
   </section>
 
   <section class="block" aria-labelledby="team-title">
@@ -133,7 +133,7 @@
   </section>
 
   <p class="fine-print">Data: AMZN, WMT and S&amp;P 500 adjusted closes (Wolfram FinancialData); WTI spot price (FRED, DCOILWTICO); Amazon 10-K segment data. Analysis in Mathematica.</p>
-  <p class="fine-print" style="margin-top:8px">AI note: the team used Claude to help write and debug Mathematica code, draft slide text and design the slides; all analysis ran in Mathematica, and the key numbers were recomputed independently in Excel.</p>
+  <p class="fine-print">AI note: the team used Claude to help write and debug Mathematica code, draft slide text and design the slides; all analysis ran in Mathematica, and the key numbers were recomputed independently in Excel.</p>
 
   <nav class="page-nav" aria-label="Project navigation">
     <a class="back" href="cms-hospital-ratings.html">← Previous: 02 CMS hospital ratings</a>
@@ -143,8 +143,8 @@
 </div>
 </main>
 <footer class="site-footer"><div class="wrap"><p>© 2026 Jaqueline Chavez Ruiz · MS in Business Analytics, University of Illinois</p></div></footer>
-<script src="../assets/js/vendor/chart.umd.js?v=3"></script>
-<script src="../assets/js/oil-chart.js?v=3"></script>
-<script src="../assets/js/site.js?v=3"></script>
+<script src="../assets/js/vendor/chart.umd.js?v=5"></script>
+<script src="../assets/js/oil-chart.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

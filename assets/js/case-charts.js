@@ -2,6 +2,7 @@
    Each <canvas data-chart="id"> is drawn from the matching entry in CONFIGS. */
 (function () {
   if (typeof Chart === "undefined") return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) Chart.defaults.animation = false;
 
   var int = function (v) { return Math.round(v).toLocaleString("en-US"); };
   var dec1 = function (v) { return v.toFixed(1); };
@@ -17,7 +18,7 @@
       values: [702188, 258408, 214145, 175259, 163474]
     },
     "makes-trips": {
-      type: "hbar", color: "--d5", fmt: dec1, unit: "average monthly trips",
+      type: "hbar", color: "--d1", fmt: dec1, unit: "average monthly trips",
       xTitle: "Average monthly trips per vehicle",
       labels: ["BYD", "Polestar", "Tesla", "Mercedes", "Toyota"],
       values: [288.1, 287.5, 287.5, 269.5, 269.0]
@@ -29,7 +30,7 @@
       values: [158.01, 80.01, 56.67, 33.38]
     },
     "bedrooms": {
-      type: "bar", color: "--d5", fmt: usd2, unit: "average nightly price",
+      type: "bar", color: "--d1", fmt: usd2, unit: "average nightly price",
       yTitle: "Average nightly price ($)", xTitle: "Bedrooms",
       labels: ["1", "2", "3", "4", "5", "6", "7"],
       values: [93.81, 173.31, 248.23, 332.48, 384.69, 526.89, 1162.0],
@@ -40,7 +41,7 @@
       type: "line", fmt: int, unit: "trips", xTitle: "Month", yTitle: "Trips in the sample",
       labels: MONTHS,
       series: [
-        { name: "2019", color: "--d5", dash: [7, 4], values: [77313, 77374, 89688, 79829, 84168, 80349, 79007, 81141, 76516, 82129, 79395, 79437] },
+        { name: "2019", color: "--d1", dash: [7, 4], values: [77313, 77374, 89688, 79829, 84168, 80349, 79007, 81141, 76516, 82129, 79395, 79437] },
         { name: "2020", color: "--heading", values: [76255, 78726, 45565, 12612, 15618, 22092, 28129, 29010, 30265, 33488, 24501, 25586] }
       ]
     },
@@ -48,7 +49,7 @@
       type: "line", fmt: pct2, unit: "tip share", xTitle: "Month", yTitle: "Tip as % of fare",
       labels: MONTHS, yMin: 0,
       series: [
-        { name: "2019", color: "--d5", dash: [7, 4], values: [4.83, 4.54, 4.76, 4.78, 4.94, 5.27, 5.54, 5.64, 5.84, 5.63, 5.30, 5.46] },
+        { name: "2019", color: "--d1", dash: [7, 4], values: [4.83, 4.54, 4.76, 4.78, 4.94, 5.27, 5.54, 5.64, 5.84, 5.63, 5.30, 5.46] },
         { name: "2020", color: "--heading", values: [5.20, 5.05, 4.56, 2.88, 3.76, 4.69, 4.30, 3.71, 4.01, 4.08, 4.09, 4.01] }
       ]
     },

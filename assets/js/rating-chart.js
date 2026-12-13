@@ -2,6 +2,7 @@
 (function () {
   var canvas = document.getElementById("rating-chart");
   if (!canvas || typeof Chart === "undefined") return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) Chart.defaults.animation = false;
 
   var bands = ["0–5%", "5–10%", "10–15%", "15–20%", "20–25%", "25–30%", "30%+"];
   var ratings = [3.44, 3.22, 3.12, 3.12, 3.26, 3.42, 4.0];
@@ -34,7 +35,7 @@
   function build() {
     narrow = canvas.parentNode.clientWidth < 520;
     if (chart) chart.destroy();
-    var colors = ratings.map(function (_, i) { return i >= FADED_FROM ? css("--d3") : css("--d1"); });
+    var colors = ratings.map(function (_, i) { return css("--d1"); });
     var fills = ratings.map(function (_, i) { return i >= FADED_FROM ? hexA(css("--d3"), 0.45) : css("--d1"); });
     chart = new Chart(canvas, {
       type: "bar",

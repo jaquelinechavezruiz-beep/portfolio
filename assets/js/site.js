@@ -37,8 +37,21 @@
     menuBtn.addEventListener("click", function () {
       var open = list.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", String(open));
+      if (open) {
+        // the menu comes before its button in the page order, so move focus into it
+        var first = list.querySelector("a");
+        if (first) first.focus();
+      }
     });
     list.addEventListener("click", function (e) { if (e.target.closest("a")) close(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && list.classList.contains("open")) {
+        close();
+        menuBtn.focus(); // return focus to the menu button
+      }
+    });
+    document.addEventListener("click", function (e) {
+      if (list.classList.contains("open") && !e.target.closest(".nav")) close();
+    });
   }
 })();

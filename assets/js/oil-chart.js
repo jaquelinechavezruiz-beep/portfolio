@@ -2,6 +2,7 @@
 (function () {
   var canvas = document.getElementById("shock-chart");
   if (!canvas || typeof Chart === "undefined") return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) Chart.defaults.animation = false;
 
   // date, label, 3-day WTI move (%), CAR AMZN (%), CAR WMT (%), D (pp)
   var shocks = [
@@ -51,6 +52,8 @@
           label: "Gap D (pp)",
           data: shocks.map(function (s) { return s[5]; }),
           backgroundColor: shocks.map(function (s) { return s[5] < 0 ? neg : pos; }),
+          borderColor: shocks.map(function (s) { return s[5] < 0 ? neg : css("--heading"); }),
+          borderWidth: 1.5,
           borderRadius: 4
         }]
       },

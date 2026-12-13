@@ -192,3 +192,18 @@
 - The About text column keeps its 53ch width from Round 9 (about 70 characters, next to the side card), so it is the one place that is not full width.
 - Long lines on wide desktop screens: paragraphs on project pages are now about 130 characters wide.
 - On Travel and Concerts, text and heading line match the text column next to the photos.
+
+## Round 12 — 2026-12-13 (two small fixes)
+
+**What was asked:** remove the numbers from the two home photo tiles, and spell the last name "Chávez" everywhere.
+
+**What changed**
+- Home: the "04" and "01" are gone from the Concerts and First semester tiles (and the unused `.tile .num` CSS). The numbers 01–06 on the project cards stay. No other counters were left on the home page.
+- "Chavez Ruiz" → "Chávez Ruiz" in all 11 pages: page titles, the two meta descriptions (home, About), the big home name, the About paragraph and every footer line. README.md does not contain the name, so it is unchanged. AGENT_LOG.md keeps the old spelling in its earlier entries on purpose.
+- Not changed: URLs (the LinkedIn link, `jaquelinechavezruiz-beep`), file names and the email.
+- Font check (Chrome DevTools): in the big home name, all 21 characters, including "Á", are drawn by Big Shoulders Display; the footer and tagline use Inter for all characters. Same in light and dark mode, so no fallback font.
+- CSS `?v=9`.
+
+**Things to check**
+- Search the tab titles of each page for "Chávez".
+- If you share the site on a platform that shows its own preview, it may keep the old name for a while.

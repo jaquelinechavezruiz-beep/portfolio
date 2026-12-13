@@ -429,3 +429,21 @@ h1, h2, h3, .display {
 @media (max-width: 900px) { .reg-grid { grid-template-columns: 1fr; } }
 .ratio-16x9 { aspect-ratio: 16 / 9; }
 .stat-card .stat-num { text-transform: none; }
+
+/* ---- Case-study pages (04-06) ---- */
+.credit-line { font-size: 0.8125rem; font-weight: 500; color: var(--muted); margin: -4px 0 16px; max-width: 46rem; }
+.stat-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 760px) { .stat-grid.cols-2 { grid-template-columns: 1fr; } }
+.chart-title { font-size: 0.9375rem; font-weight: 700; margin: 28px 0 10px; color: var(--text); max-width: none; }
+.chart-box.h280 { height: 290px; }
+.chart-box.h340 { height: 340px; }
+.chart-box.h420 { height: 430px; }
+.table-wrap.compact table { min-width: 0; }
+.table-wrap td.num, .table-wrap th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.compare { max-width: 46rem; }
+.compare .card-title { padding: 14px 16px 0; margin: 0; font-size: 1.5rem; }
+.compare-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; position: relative; padding-top: 6px; }
+.compare-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--d2); }
+.compare-card .table-wrap { border: 0; border-radius: 0; background: transparent; }
+.key-code-label { margin: 24px 0 0; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.key-code-label + .code-block { margin-top: 8px; }

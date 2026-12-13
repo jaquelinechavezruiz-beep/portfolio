@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Chicago rideshare vehicles · Jaqueline Chavez Ruiz</title>
-<meta name="description" content="Chicago rideshare vehicles: page coming soon.">
+<meta name="description" content="Individual case study in Python and pandas on 2.3 million monthly Chicago rideshare vehicle records.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,26 +30,51 @@
   </div>
 </header>
 <main id="main">
-<div class="wrap page">
-  <p class="eyebrow">04 · BDI 475 · pandas</p>
-  <h1>Chicago rideshare vehicles</h1>
-  <div class="placeholder-box" style="--bar: var(--d4)">
-    <p class="key"><strong>562.5M</strong><span>trips since 2015</span></p>
-    <p>This page is a placeholder. The full write-up is coming in a later round.</p>
-    <!-- TODO (next rounds): fill in this page's content. -->
-  </div>
-  <a class="back" href="../index.html">← Back to home</a>
-  <section class="connect" aria-labelledby="connect-title">
-  <h2 id="connect-title">Let's connect</h2>
-  <ul>
-    <li><a href="https://www.linkedin.com/in/jaqueline-ch%C3%A1vez-ruiz-627b50160/" rel="noopener">LinkedIn</a></li>
-    <li><a href="mailto:jc219@illinois.edu">jc219@illinois.edu</a></li>
-  </ul>
-</section>
-
+<div class="wrap page project-page">
+  <a class="back back-top" href="../index.html#projects">← Back to all projects</a>
+  <p class="eyebrow">Project 04 · BDI 475 · Python (pandas)</p>
+  <h1 class="title-long">Chicago rideshare vehicles</h1>
+  <p class="credit-line">BDI 475 · Introduction to Data Analytics Applications in Business · case study by Prof. Park</p>
+  <ul class="chips tags" aria-label="Project tags"><li>Individual case study</li><li>Python</li><li>pandas</li><li>Chicago Data Portal</li></ul>
+  <section class="block" aria-labelledby="data-t" style="margin-top:32px">
+    <h2 id="data-t">The data</h2>
+    <p>Uber and Lyft must report every registered vehicle to the City of Chicago each month. The dataset has 2,322,471 monthly vehicle records (one row per vehicle per month) since 2015, with make, model, color, model year, number of trips and whether the driver works for more than one rideshare company.</p>
+  </section>
+  <section class="block" aria-labelledby="found-t">
+    <h2 id="found-t">What I found</h2>
+    <div class="stat-grid cols-2">
+      <article class="stat-card"><p class="stat-num">562.51M</p><p class="stat-text">rideshare trips in Chicago since 2015</p></article>
+      <article class="stat-card"><p class="stat-num">242.2</p><p class="stat-text">average trips per vehicle per month</p></article>
+      <article class="stat-card"><p class="stat-num">288.3 vs 225.5</p><p class="stat-text">average monthly trips for drivers who work for several rideshare companies vs. only one</p></article>
+      <article class="stat-card"><p class="stat-num">702,188</p><p class="stat-text">monthly registrations of Toyotas, the most common make (Camry alone: 206,733)</p></article>
+    </div>
+    <p class="chart-title" id="t-makes-regs">Most registered makes (monthly registrations)</p>
+    <div class="chart-box h280"><canvas data-chart="makes-regs" data-title="Most registered makes (monthly registrations)" aria-labelledby="t-makes-regs"></canvas></div>
+    <p class="chart-title" id="t-makes-trips">Highest average monthly trips by make</p>
+    <div class="chart-box h280"><canvas data-chart="makes-trips" data-title="Highest average monthly trips by make" aria-labelledby="t-makes-trips"></canvas></div>
+    <p class="chart-note">Electric makes lead, but their counts are small next to Toyota's.</p>
+    <p class="chart-title">Most registered models</p>
+    <div class="table-wrap compact" tabindex="0" role="region" aria-label="Most registered models (scrollable table)"><table><thead><tr><th scope="col">Model</th><th scope="col" class="num">Monthly registrations</th><th scope="col" class="num">Avg. trips</th></tr></thead><tbody><tr><td>Toyota Camry</td><td class="num">206,733</td><td class="num">266.5</td></tr><tr><td>Toyota Prius</td><td class="num">116,086</td><td class="num">286.5</td></tr><tr><td>Toyota Corolla</td><td class="num">113,473</td><td class="num">259.3</td></tr><tr><td>Nissan Altima</td><td class="num">82,660</td><td class="num">237.1</td></tr><tr><td>Nissan Sentra</td><td class="num">74,164</td><td class="num">241.4</td></tr></tbody></table></div>
+  </section>
+  <section class="block" aria-labelledby="prac-t">
+    <h2 id="prac-t">What I practiced</h2>
+    <p>Loading a 2.3-million-row dataset, filtering with boolean conditions, groupby with several aggregations, renaming and sorting.</p>
+    <p class="key-code-label">Key code</p>
+    <pre class="code-block" tabindex="0" aria-label="Key code (scrollable)"><code>df_by_make = df_v.groupby("MAKE", as_index=False).agg({"NUMBER_OF_TRIPS": ["count", "sum", "mean"]})
+df_by_make.columns = ["MAKE", "NUM_REG", "TOTAL_NUM_TRIPS", "AVG_NUM_TRIPS"]
+df_by_make.sort_values("NUM_REG", ascending=False).head(5)</code></pre>
+  </section>
+  <p class="fine-print">Data: City of Chicago Data Portal, Transportation Network Providers – Vehicles (preprocessed for the course).</p>
+  <nav class="page-nav" aria-label="Project navigation">
+    <a class="back" href="oil-price-shocks.html">← Previous: 03 Oil price shocks</a>
+    <a class="back" href="../index.html#projects">Back to all projects</a>
+    <a class="back" href="airbnb-washington-dc.html">Next project: 05 Airbnb listings in Washington, DC →</a>
+  </nav>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap"><p>© 2026 Jaqueline Chavez Ruiz · MS in Business Analytics, University of Illinois</p></div></footer>
+<script src="../assets/js/vendor/chart.umd.js?v=3"></script>
+<script src="../assets/js/case-charts.js?v=3"></script>
 <script src="../assets/js/site.js?v=3"></script>
 </body>
 </html>

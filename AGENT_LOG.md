@@ -66,3 +66,19 @@
 - The "Average CAR path" image is a placeholder; add the slide image later (TODO in the HTML).
 - The regression cards' big figures are taken from your text (−1.1 pp, +0.14 → −0.10, 1.37 → 1.29 and 0.60 → 0.02).
 - On a phone, the verification table scrolls sideways (the Result column is off-screen until you scroll).
+
+## Round 5 — 2026-12-13
+
+**What was asked:** build the three BDI 475 case-study pages (04 Chicago rideshare vehicles, 05 Airbnb listings in Washington, DC, 06 Chicago rideshare before and after COVID), crediting the course and not copying the assignment's instruction text.
+
+**What changed**
+- `projects/chicago-rideshare-vehicles.html`, `projects/airbnb-washington-dc.html`, `projects/rideshare-covid.html`: full pages using only the provided content. Each has the course credit line under the title, an "Individual case study" tag, stat cards, charts, "What I practiced", one short "Key code" snippet (3 to 6 lines), a data credit, and back/previous/next links.
+- `assets/js/case-charts.js`: one shared chart module for all 7 charts (horizontal bars, bars and lines), using the vendored Chart.js and following light and dark mode. Line charts use a dashed line and a different marker for 2019 so the two years are not told apart by color alone.
+- `assets/css/style.css`: small additions (2×2 stat-card layout, chart titles, a compact table, the comparison card, the "Key code" label).
+
+**Things to check**
+- Please proofread every number against your notebooks and results. I verified that the monthly trip series add up to your totals (966,346 and 421,847, −56.3%), that 562.51M / 2,322,471 gives 242.2, and that the 6-of-8 style claims you gave are consistent. I did not verify anything against the original data.
+- The page 06 charts are redrawn in Chart.js from your numbers (not Plotly), as noted on the page.
+- On page 06 the bottom navigation has only "← Previous: 05" and "Next: All projects →" (both a back and a next link would go to the same place).
+- Page 04's second chart starts its axis at 0, so the five bars look almost equal, which matches the small differences in the data.
+- On phones, line-chart month labels show every second month so they do not overlap.

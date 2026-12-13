@@ -50,3 +50,19 @@
 - All numbers, names and the SQL were typed from your message; please proofread them against your source.
 - Follow-up (before merge): FACT_COUNTY_YEAR now lists the exact column names you gave (two columns inside the box on desktop, one column on phones), and the SQL uses `m6_team09.FACT_COUNTY_YEAR` without the project id. `cms_1_star_count … cms_5_star_count` is shown as one row, as in your message.
 - The diagram's connector lines show the links only; they do not show one-to-many symbols.
+
+## Round 4 — 2026-12-13
+
+**What was asked:** build project page 03, Oil price shocks: Amazon vs. Walmart, with the same layout and stat-card component as pages 01 and 02.
+
+**What changed**
+- `projects/oil-price-shocks.html`: full page with only the content provided (question, 3 steps, chart of the 8 shocks with 3 stat cards, 16:9 image placeholder, 3 regression cards, "Our answer" callout, "My part" verification table, team, limits, data and AI notes, previous/back/next links).
+- `assets/js/oil-chart.js`: horizontal bar chart of the gap D (Chart.js from `assets/js/vendor/`). Negative bars use the deep palette purple, positive bars a lighter blue. The tooltip shows the date, 3-day WTI move, CAR AMZN, CAR WMT and the gap. Follows light and dark mode.
+- `assets/css/style.css`: new styles for the numbered steps, regression cards and subtitle; stat numbers are no longer forced to uppercase, so "pp" stays lowercase.
+
+**Things to check**
+- Please proofread every number against your slides. I did a sanity check on the data you gave: the averages (−1.23, +1.89, −3.12), "6 of 8", and the D column all agree with the per-shock numbers, apart from tiny rounding differences (Mar 26: 1.12 − 2.33 = −1.21 vs. your −1.20; Aug 6: −8.02 vs. −8.01; Sep 8: −1.31 vs. −1.30), which look like rounding of unrounded values.
+- The chart axis labels show "Mar 5", "Mar 26", etc. (all 2026); the tooltip shows the full date.
+- The "Average CAR path" image is a placeholder; add the slide image later (TODO in the HTML).
+- The regression cards' big figures are taken from your text (−1.1 pp, +0.14 → −0.10, 1.37 → 1.29 and 0.60 → 0.02).
+- On a phone, the verification table scrolls sideways (the Result column is off-screen until you scroll).

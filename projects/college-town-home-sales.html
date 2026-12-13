@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=4">
+<link rel="stylesheet" href="../assets/css/style.css?v=5">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
@@ -29,7 +29,7 @@
     </nav>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="wrap page project-page">
   <a class="back back-top" href="../index.html#projects">← Back to all projects</a>
   <p class="eyebrow">Project 01 · Website built with Claude Code</p>
@@ -43,29 +43,31 @@
     <li>GitHub Pages</li>
   </ul>
   <p class="btn-row">
-    <a class="btn btn-primary" href="https://jaquelinechavezruiz-beep.github.io/college-town-home-sales/" target="_blank" rel="noopener noreferrer">View live site</a>
-    <a class="btn btn-secondary" href="https://github.com/jaquelinechavezruiz-beep/college-town-home-sales" target="_blank" rel="noopener noreferrer">View repo</a>
+    <a class="btn btn-primary" href="https://jaquelinechavezruiz-beep.github.io/college-town-home-sales/" target="_blank" rel="noopener noreferrer">View live site<span class="sr-only"> (opens in a new tab)</span></a>
+    <a class="btn btn-secondary" href="https://github.com/jaquelinechavezruiz-beep/college-town-home-sales" target="_blank" rel="noopener noreferrer">View repo<span class="sr-only"> (opens in a new tab)</span></a>
   </p>
 
-  <div class="shots" aria-label="Screenshots">
+  <div class="shots" role="group" aria-label="Screenshots">
     <figure>
-      <div class="frame ratio-169 contain has-photo"><img src="../assets/img/projects/collegetown-home.png" alt="Screenshot of the College-Town Home Sales home page" width="1600" height="978" loading="lazy" decoding="async"></div>
+      <div class="frame ratio-1610 contain has-photo"><img src="../assets/img/projects/collegetown-home.png" alt="Screenshot of the College-Town Home Sales home page" width="1600" height="978" loading="lazy" decoding="async"></div>
     </figure>
     <figure>
-      <div class="frame ratio-169 contain has-photo"><img src="../assets/img/projects/collegetown-explore.png" alt="Screenshot of the College-Town Home Sales Explore page" width="1600" height="1065" loading="lazy" decoding="async"></div>
+      <div class="frame ratio-1610 contain has-photo"><img src="../assets/img/projects/collegetown-explore.png" alt="Screenshot of the College-Town Home Sales Explore page" width="1600" height="1065" loading="lazy" decoding="async"></div>
     </figure>
   </div>
 
-  <div class="prose wide">
-    <h2>The project</h2>
+  <section class="block" aria-labelledby="project-title">
+    <h2 id="project-title">The project</h2>
     <p>An interactive website about home sales in US college towns, built for ACCY 593 by directing an AI coding agent instead of writing the code myself. The site answers ten questions about prices, sales and days on market, and lets visitors filter the data by college town, year, bedrooms, price and distance to campus.</p>
+  </section>
 
-    <h2>What I did</h2>
+  <section class="block" aria-labelledby="did-title">
+    <h2 id="did-title">What I did</h2>
     <p>I planned the site, wrote the prompts, and reviewed and merged every pull request (more than 20 in total). I checked the site's answers against an independent pandas check, and caught rounding and counting mistakes the agent made (for example, Illinois's price change is +7.6%, not +7.5%, and Gainesville had 1,918 sales in 2025, not 1,919). I also made the design decisions across several rounds: the color palette, the fixed header with the house logo, the phone menu and dark mode.</p>
-  </div>
+  </section>
 
-  <section aria-labelledby="findings-title">
-    <div class="section-title"><h2 id="findings-title">Key findings</h2><span class="count" aria-hidden="true">03</span></div>
+  <section class="block" aria-labelledby="findings-title">
+    <h2 id="findings-title">Key findings</h2>
     <div class="stat-grid">
       <article class="stat-card">
         <p class="stat-num">$889,000</p>
@@ -82,21 +84,20 @@
     </div>
   </section>
 
-  <div class="prose wide">
-    <h2>What I learned</h2>
+  <section class="block" aria-labelledby="learned-title">
+    <h2 id="learned-title">What I learned</h2>
     <p>Directing an agent is still real work: you have to plan, check every number and make the design decisions yourself. The agent is fast, but it is not always right.</p>
-  </div>
+  </section>
+
+  <p class="fine-print">Data: College-town home sales dataset v1.0 (2026), UIUC–Deloitte Foundation Center for Business Emerging Technologies.</p>
 
   <nav class="page-nav" aria-label="Project navigation">
     <a class="back" href="../index.html#projects">← Back to all projects</a>
     <a class="back" href="cms-hospital-ratings.html">Next project: 02 CMS hospital ratings →</a>
   </nav>
-
-  <p class="credit">Data: College-town home sales dataset v1.0 (2026), UIUC–Deloitte Foundation Center for Business Emerging Technologies.</p>
-  <!-- keep the credit line above; do not remove -->
 </div>
 </main>
 <footer class="site-footer"><div class="wrap"><p>© 2026 Jaqueline Chavez Ruiz · MS in Business Analytics, University of Illinois</p></div></footer>
-<script src="../assets/js/site.js?v=3"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

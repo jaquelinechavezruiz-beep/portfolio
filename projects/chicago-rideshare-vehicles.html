@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=4">
+<link rel="stylesheet" href="../assets/css/style.css?v=5">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
@@ -29,31 +29,31 @@
     </nav>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="wrap page project-page">
   <a class="back back-top" href="../index.html#projects">← Back to all projects</a>
   <p class="eyebrow">Project 04 · BDI 475 · Python (pandas)</p>
-  <h1 class="title-long">Chicago rideshare vehicles</h1>
+  <h1>Chicago rideshare vehicles</h1>
   <p class="credit-line">BDI 475 · Introduction to Data Analytics Applications in Business · case study by Prof. Park</p>
   <ul class="chips tags" aria-label="Project tags"><li>Individual case study</li><li>Python</li><li>pandas</li><li>Chicago Data Portal</li></ul>
-  <section class="block" aria-labelledby="data-t" style="margin-top:32px">
+  <section class="block" aria-labelledby="data-t">
     <h2 id="data-t">The data</h2>
     <p>Uber and Lyft must report every registered vehicle to the City of Chicago each month. The dataset has 2,322,471 monthly vehicle records (one row per vehicle per month) since 2015, with make, model, color, model year, number of trips and whether the driver works for more than one rideshare company.</p>
   </section>
   <section class="block" aria-labelledby="found-t">
     <h2 id="found-t">What I found</h2>
-    <div class="stat-grid cols-2">
+    <div class="stat-grid cols-4">
       <article class="stat-card"><p class="stat-num">562.51M</p><p class="stat-text">rideshare trips in Chicago since 2015</p></article>
       <article class="stat-card"><p class="stat-num">242.2</p><p class="stat-text">average trips per vehicle per month</p></article>
       <article class="stat-card"><p class="stat-num">288.3 vs 225.5</p><p class="stat-text">average monthly trips for drivers who work for several rideshare companies vs. only one</p></article>
       <article class="stat-card"><p class="stat-num">702,188</p><p class="stat-text">monthly registrations of Toyotas, the most common make (Camry alone: 206,733)</p></article>
     </div>
-    <p class="chart-title" id="t-makes-regs">Most registered makes (monthly registrations)</p>
+    <h3 class="viz-title" id="t-makes-regs">Most registered makes (monthly registrations)</h3>
     <div class="chart-box h280"><canvas data-chart="makes-regs" data-title="Most registered makes (monthly registrations)" aria-labelledby="t-makes-regs"></canvas></div>
-    <p class="chart-title" id="t-makes-trips">Highest average monthly trips by make</p>
+    <h3 class="viz-title" id="t-makes-trips">Highest average monthly trips by make</h3>
     <div class="chart-box h280"><canvas data-chart="makes-trips" data-title="Highest average monthly trips by make" aria-labelledby="t-makes-trips"></canvas></div>
     <p class="chart-note">Electric makes lead, but their counts are small next to Toyota's.</p>
-    <p class="chart-title">Most registered models</p>
+    <h3 class="viz-title">Most registered models</h3>
     <div class="table-wrap compact" tabindex="0" role="region" aria-label="Most registered models (scrollable table)"><table><thead><tr><th scope="col">Model</th><th scope="col" class="num">Monthly registrations</th><th scope="col" class="num">Avg. trips</th></tr></thead><tbody><tr><td>Toyota Camry</td><td class="num">206,733</td><td class="num">266.5</td></tr><tr><td>Toyota Prius</td><td class="num">116,086</td><td class="num">286.5</td></tr><tr><td>Toyota Corolla</td><td class="num">113,473</td><td class="num">259.3</td></tr><tr><td>Nissan Altima</td><td class="num">82,660</td><td class="num">237.1</td></tr><tr><td>Nissan Sentra</td><td class="num">74,164</td><td class="num">241.4</td></tr></tbody></table></div>
   </section>
   <section class="block" aria-labelledby="prac-t">
@@ -73,8 +73,8 @@ df_by_make.sort_values("NUM_REG", ascending=False).head(5)</code></pre>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap"><p>© 2026 Jaqueline Chavez Ruiz · MS in Business Analytics, University of Illinois</p></div></footer>
-<script src="../assets/js/vendor/chart.umd.js?v=3"></script>
-<script src="../assets/js/case-charts.js?v=3"></script>
-<script src="../assets/js/site.js?v=3"></script>
+<script src="../assets/js/vendor/chart.umd.js?v=5"></script>
+<script src="../assets/js/case-charts.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

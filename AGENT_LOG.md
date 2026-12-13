@@ -118,3 +118,28 @@
 - Portrait photos are cropped in the landscape frames. I positioned two so the subject stays visible (the Washington Monument keeps its top; the LOVE sculpture is at the bottom of its frame). Look at the other crops and tell me which ones to adjust.
 - I scanned all 23 files for EXIF, GPS and XMP data and found none.
 - The CAR chart from the slides uses its own colors (blue and orange), not the site palette.
+
+## Round 8 — 2026-12-13 (design round)
+
+**What was asked:** fix the stat-card grid, the O'Hare wording on page 06 and the chart/table titles; then audit consistency, contrast, keyboard and accessibility, phone layout and performance, and fix what was found. No other text, numbers or photos to change.
+
+**Method:** I ran the axe-core accessibility checker (WCAG 2.2 AA and best-practice rules) on all 11 pages with a real HTML body, in light and dark mode, at 1200px and 375px, and checked keyboard use, link sizes and text contrast by script. The full before/after list is in the PR description.
+
+**Fixes you asked for**
+1. Stat cards: 4 cards now use 4 columns on desktop, 2×2 on tablet (up to 1000px) and 1 column on a phone (up to 640px). 3 cards stay 3 columns (1 column on phones). This affects pages 04, 05 and 06 (4 cards) and pages 01, 02 and 03 (3 cards, unchanged).
+2. Page 06: "about three times other top areas" → "more than twice the other top areas".
+3. Chart and table titles on pages 04, 05 and 06 now share one style (the condensed purple heading style), and are real headings.
+
+**Audit results**
+- Text contrast: every text colour passes 4.5:1 in light and dark mode (lowest is 5.56:1). axe found no contrast errors on any page.
+- Chart graphics: the light-blue bars (page 03) and the lighter blue (`#7F94C4`) were below 3:1 against the cards. Bars now use the deep purple, positive bars on page 03 have a purple outline, and faded bars have an outline.
+- Tap targets (phone): header buttons 38px → 44px, back/previous/next and footer links now at least 44px tall.
+- Keyboard: found that with the phone menu open, Tab skipped past the menu items. Opening the menu now moves focus into it; Esc closes it and returns focus to the ☰ button; tapping outside closes it. The skip link now moves focus to the main content.
+- Table: one empty header cell (page 05) now has a hidden label.
+- Cleanup: removed 8 unused CSS rules, removed the inline styles that were scattered through pages 02–06, and unified spacing, the data-credit line and the heading size across the project pages. Charts no longer animate for people who prefer reduced motion.
+- Performance: no unused JS files. Images are at most 1600px; I did not recompress them. Scripts and styles use a new `?v=5` version to refresh caches.
+
+**Things to check**
+- Page 01 now has the same section style as the other project pages: the large "Key findings" heading and the decorative "03" count are gone, and the data credit sits above the navigation like on the other pages.
+- On the home page the project and Beyond card links are measured as small, but the whole card is clickable, so I left them.
+- The CAR chart image on page 03 is a white image from your slides; it looks bright in dark mode.

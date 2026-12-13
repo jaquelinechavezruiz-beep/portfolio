@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=4">
+<link rel="stylesheet" href="../assets/css/style.css?v=5">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
@@ -29,16 +29,16 @@
     </nav>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="wrap page project-page">
   <a class="back back-top" href="../index.html#projects">← Back to all projects</a>
   <p class="eyebrow">Project 02 · BADM 554 Enterprise Database Management · Team project</p>
-  <h1 class="title-long">How do CMS hospital ratings vary across US counties?</h1>
+  <h1>How do CMS hospital ratings vary across US counties?</h1>
   <ul class="chips tags" aria-label="Project tags">
     <li>Team project</li><li>SQL</li><li>DuckDB</li><li>BigQuery</li><li>Python</li><li>Star schema</li>
   </ul>
 
-  <section class="block" aria-labelledby="question-title" style="margin-top:32px">
+  <section class="block" aria-labelledby="question-title">
     <h2 id="question-title">The question</h2>
     <p>For a Health System Strategic Planning Manager: how do CMS hospital ratings vary across counties with different health, hospital resource and insurance coverage conditions? We built a small data warehouse from four public U.S. government sources and compared county-level hospital ratings with each condition.</p>
   </section>
@@ -107,7 +107,7 @@
   <section class="block" aria-labelledby="answer-title">
     <h2 id="answer-title">The answer</h2>
     <p>In 2023, counties where fewer than 5% of residents are uninsured had a hospital-weighted average rating of 3.44 stars, compared with 3.12 stars in counties where 10% to under 20% are uninsured: a 0.32-star gap. This is an association, not a cause.</p>
-    <div class="chart-box" style="margin-top:20px">
+    <div class="chart-box">
       <canvas id="rating-chart" role="img" aria-label="Bar chart of weighted average CMS hospital rating by share of residents uninsured, 2023. 0 to 5 percent: 3.44 stars, 302 hospitals. 5 to 10: 3.22, 1,610. 10 to 15: 3.12, 854. 15 to 20: 3.12, 163. 20 to 25: 3.26, 81. 25 to 30: 3.42, 12. 30 plus: 4.00, 2."></canvas>
     </div>
     <p class="chart-note">The last two bands have only 14 rated hospitals in total, so their averages are not reliable.</p>
@@ -161,8 +161,8 @@ ORDER BY uninsured_band_pct;</code></pre>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap"><p>© 2026 Jaqueline Chavez Ruiz · MS in Business Analytics, University of Illinois</p></div></footer>
-<script src="../assets/js/vendor/chart.umd.js?v=3"></script>
-<script src="../assets/js/rating-chart.js?v=3"></script>
-<script src="../assets/js/site.js?v=3"></script>
+<script src="../assets/js/vendor/chart.umd.js?v=5"></script>
+<script src="../assets/js/rating-chart.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="../assets/css/style.css?v=4">
+<link rel="stylesheet" href="../assets/css/style.css?v=5">
 <script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body>
@@ -29,32 +29,32 @@
     </nav>
   </div>
 </header>
-<main id="main">
+<main id="main" tabindex="-1">
 <div class="wrap page project-page">
   <a class="back back-top" href="../index.html#projects">← Back to all projects</a>
   <p class="eyebrow">Project 06 · BDI 475 · Python + Plotly</p>
-  <h1 class="title-long">Chicago rideshare: before and after COVID</h1>
+  <h1>Chicago rideshare: before and after COVID</h1>
   <p class="credit-line">BDI 475 · Introduction to Data Analytics Applications in Business · case study by Prof. Park</p>
   <ul class="chips tags" aria-label="Project tags"><li>Individual case study</li><li>Python</li><li>pandas</li><li>Plotly</li><li>Chicago Data Portal</li></ul>
-  <section class="block" aria-labelledby="data-t" style="margin-top:32px">
+  <section class="block" aria-labelledby="data-t">
     <h2 id="data-t">The data</h2>
     <p>A random sample of about 1% of Chicago's Uber and Lyft trips in 2019 and 2020: 1,388,193 trips, each with its start time, length, fare, tip and pickup and drop-off areas.</p>
   </section>
   <section class="block" aria-labelledby="found-t">
     <h2 id="found-t">What I found</h2>
-    <div class="stat-grid cols-2">
+    <div class="stat-grid cols-4">
       <article class="stat-card"><p class="stat-num">−56.3%</p><p class="stat-text">trips in 2020 vs 2019 (966,346 → 421,847)</p></article>
       <article class="stat-card"><p class="stat-num">12,612</p><p class="stat-text">trips in April 2020, against 79,829 in April 2019</p></article>
-      <article class="stat-card"><p class="stat-num">$36.51</p><p class="stat-text">average trip total from O'Hare, about three times other top areas</p></article>
+      <article class="stat-card"><p class="stat-num">$36.51</p><p class="stat-text">average trip total from O'Hare, more than twice the other top areas</p></article>
       <article class="stat-card"><p class="stat-num">237,605</p><p class="stat-text">trips from Near North Side, the busiest pickup area</p></article>
     </div>
-    <p class="chart-title" id="t-monthly-trips">Monthly trips, 2019 vs 2020</p>
+    <h3 class="viz-title" id="t-monthly-trips">Monthly trips, 2019 vs 2020</h3>
     <div class="chart-box h340"><canvas data-chart="monthly-trips" data-title="Monthly trips, 2019 vs 2020" aria-labelledby="t-monthly-trips"></canvas></div>
     <p class="chart-note">Trips fell sharply from March 2020 and stayed far below 2019 for the rest of the year.</p>
-    <p class="chart-title" id="t-tip-share">Tip as a share of the fare, 2019 vs 2020</p>
+    <h3 class="viz-title" id="t-tip-share">Tip as a share of the fare, 2019 vs 2020</h3>
     <div class="chart-box h340"><canvas data-chart="tip-share" data-title="Tip as a share of the fare, 2019 vs 2020" aria-labelledby="t-tip-share"></canvas></div>
     <p class="chart-note">Passengers tipped less during the pandemic: the tip share dropped to 2.9% in April 2020.</p>
-    <p class="chart-title" id="t-pickup-areas">Top 10 pickup areas by trips</p>
+    <h3 class="viz-title" id="t-pickup-areas">Top 10 pickup areas by trips</h3>
     <div class="chart-box h420"><canvas data-chart="pickup-areas" data-title="Top 10 pickup areas by trips" aria-labelledby="t-pickup-areas"></canvas></div>
   </section>
   <section class="block" aria-labelledby="prac-t">
@@ -74,8 +74,8 @@ df_monthly["tip_pct"] = df_monthly["tip"] / df_monthly["fare"]</code></pre>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap"><p>© 2026 Jaqueline Chavez Ruiz · MS in Business Analytics, University of Illinois</p></div></footer>
-<script src="../assets/js/vendor/chart.umd.js?v=3"></script>
-<script src="../assets/js/case-charts.js?v=3"></script>
-<script src="../assets/js/site.js?v=3"></script>
+<script src="../assets/js/vendor/chart.umd.js?v=5"></script>
+<script src="../assets/js/case-charts.js?v=5"></script>
+<script src="../assets/js/site.js?v=5"></script>
 </body>
 </html>

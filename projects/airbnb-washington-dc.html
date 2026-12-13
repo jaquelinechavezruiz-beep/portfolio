@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Airbnb listings in Washington, DC · Jaqueline Chavez Ruiz</title>
-<meta name="description" content="Airbnb listings in Washington, DC: page coming soon.">
+<meta name="description" content="Individual case study using SQL and SQLite on 3,133 Airbnb listings in Washington, DC.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,26 +30,54 @@
   </div>
 </header>
 <main id="main">
-<div class="wrap page">
-  <p class="eyebrow">05 · BDI 475 · SQL</p>
-  <h1>Airbnb listings in Washington, DC</h1>
-  <div class="placeholder-box" style="--bar: var(--d5)">
-    <p class="key"><strong>$135</strong><span>average nightly price</span></p>
-    <p>This page is a placeholder. The full write-up is coming in a later round.</p>
-    <!-- TODO (next rounds): fill in this page's content. -->
-  </div>
-  <a class="back" href="../index.html">← Back to home</a>
-  <section class="connect" aria-labelledby="connect-title">
-  <h2 id="connect-title">Let's connect</h2>
-  <ul>
-    <li><a href="https://www.linkedin.com/in/jaqueline-ch%C3%A1vez-ruiz-627b50160/" rel="noopener">LinkedIn</a></li>
-    <li><a href="mailto:jc219@illinois.edu">jc219@illinois.edu</a></li>
-  </ul>
-</section>
-
+<div class="wrap page project-page">
+  <a class="back back-top" href="../index.html#projects">← Back to all projects</a>
+  <p class="eyebrow">Project 05 · BDI 475 · SQL</p>
+  <h1 class="title-long">Airbnb listings in Washington, DC</h1>
+  <p class="credit-line">BDI 475 · Introduction to Data Analytics Applications in Business · case study by Prof. Park</p>
+  <ul class="chips tags" aria-label="Project tags"><li>Individual case study</li><li>SQL</li><li>SQLite</li><li>pandas</li></ul>
+  <section class="block" aria-labelledby="data-t" style="margin-top:32px">
+    <h2 id="data-t">The data</h2>
+    <p>Each student chose a city; I chose Washington, DC. 3,133 Airbnb listings, loaded into a SQLite database and analyzed with SQL queries.</p>
+  </section>
+  <section class="block" aria-labelledby="found-t">
+    <h2 id="found-t">What I found</h2>
+    <div class="stat-grid cols-2">
+      <article class="stat-card"><p class="stat-num">$135.47</p><p class="stat-text">average nightly price across 3,133 listings</p></article>
+      <article class="stat-card"><p class="stat-num">$831.60</p><p class="stat-text">average price of large listings (6+ bedrooms and 4+ bathrooms)</p></article>
+      <article class="stat-card"><p class="stat-num">1,463 of 3,133</p><p class="stat-text">listings run by superhosts</p></article>
+      <article class="stat-card"><p class="stat-num">348</p><p class="stat-text">listings in Union Station / Stanton Park / Kingman Park, the busiest area</p></article>
+    </div>
+    <p class="chart-title" id="t-room-type">Average price by room type</p>
+    <div class="chart-box h340"><canvas data-chart="room-type" data-title="Average price by room type" aria-labelledby="t-room-type"></canvas></div>
+    <p class="chart-title" id="t-bedrooms">Average price by number of bedrooms</p>
+    <div class="chart-box h340"><canvas data-chart="bedrooms" data-title="Average price by number of bedrooms" aria-labelledby="t-bedrooms"></canvas></div>
+    <p class="chart-note">6 and 7 bedrooms have very few listings.</p>
+    <div class="compare" style="margin-top:28px"><div class="compare-card"><h3 class="card-title">Superhosts vs. other hosts</h3><div class="table-wrap compact" tabindex="0" role="region" aria-label="Superhosts vs. other hosts (scrollable table)"><table><thead><tr><th scope="col"></th><th scope="col" class="num">Superhosts</th><th scope="col" class="num">Other hosts</th></tr></thead><tbody><tr><td>Average price</td><td class="num">$143.22</td><td class="num">$128.68</td></tr><tr><td>Average review score</td><td class="num">97.6</td><td class="num">94.2</td></tr><tr><td>Days available per year</td><td class="num">138.9</td><td class="num">154.3</td></tr></tbody></table></div></div></div>
+  </section>
+  <section class="block" aria-labelledby="prac-t">
+    <h2 id="prac-t">What I practiced</h2>
+    <p>SELECT, WHERE, ORDER BY, GROUP BY with COUNT and AVG, ROUND, LIKE, LIMIT, and reading query results into pandas.</p>
+    <p class="key-code-label">Key code</p>
+    <pre class="code-block" tabindex="0" aria-label="Key code (scrollable)"><code>SELECT room_type,
+       AVG(price) AS avg_price,
+       AVG(availability_365) AS avg_availability,
+       AVG(review_score) AS avg_review_score
+FROM listings
+GROUP BY room_type
+ORDER BY avg_availability;</code></pre>
+  </section>
+  <p class="fine-print">Data: Airbnb listings for Washington, DC, prepared for the BDI 475 course.</p>
+  <nav class="page-nav" aria-label="Project navigation">
+    <a class="back" href="chicago-rideshare-vehicles.html">← Previous: 04 Chicago rideshare vehicles</a>
+    <a class="back" href="../index.html#projects">Back to all projects</a>
+    <a class="back" href="rideshare-covid.html">Next project: 06 Chicago rideshare before and after COVID →</a>
+  </nav>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap"><p>© 2026 Jaqueline Chavez Ruiz · MS in Business Analytics, University of Illinois</p></div></footer>
+<script src="../assets/js/vendor/chart.umd.js?v=3"></script>
+<script src="../assets/js/case-charts.js?v=3"></script>
 <script src="../assets/js/site.js?v=3"></script>
 </body>
 </html>

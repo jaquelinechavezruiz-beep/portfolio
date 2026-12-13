@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chicago rideshare before and after COVID · Jaqueline Chavez Ruiz</title>
-<meta name="description" content="Chicago rideshare before and after COVID: page coming soon.">
+<title>Chicago rideshare: before and after COVID · Jaqueline Chavez Ruiz</title>
+<meta name="description" content="Individual case study in Python, pandas and Plotly on Chicago rideshare trips in 2019 and 2020.">
 <meta name="color-scheme" content="light dark">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,26 +30,52 @@
   </div>
 </header>
 <main id="main">
-<div class="wrap page">
-  <p class="eyebrow">06 · BDI 475 · Python + Plotly</p>
-  <h1>Chicago rideshare before and after COVID</h1>
-  <div class="placeholder-box" style="--bar: var(--d1)">
-    <p class="key"><strong>−56.3%</strong><span>trips, 2019 vs 2020</span></p>
-    <p>This page is a placeholder. The full write-up is coming in a later round.</p>
-    <!-- TODO (next rounds): fill in this page's content. -->
-  </div>
-  <a class="back" href="../index.html">← Back to home</a>
-  <section class="connect" aria-labelledby="connect-title">
-  <h2 id="connect-title">Let's connect</h2>
-  <ul>
-    <li><a href="https://www.linkedin.com/in/jaqueline-ch%C3%A1vez-ruiz-627b50160/" rel="noopener">LinkedIn</a></li>
-    <li><a href="mailto:jc219@illinois.edu">jc219@illinois.edu</a></li>
-  </ul>
-</section>
-
+<div class="wrap page project-page">
+  <a class="back back-top" href="../index.html#projects">← Back to all projects</a>
+  <p class="eyebrow">Project 06 · BDI 475 · Python + Plotly</p>
+  <h1 class="title-long">Chicago rideshare: before and after COVID</h1>
+  <p class="credit-line">BDI 475 · Introduction to Data Analytics Applications in Business · case study by Prof. Park</p>
+  <ul class="chips tags" aria-label="Project tags"><li>Individual case study</li><li>Python</li><li>pandas</li><li>Plotly</li><li>Chicago Data Portal</li></ul>
+  <section class="block" aria-labelledby="data-t" style="margin-top:32px">
+    <h2 id="data-t">The data</h2>
+    <p>A random sample of about 1% of Chicago's Uber and Lyft trips in 2019 and 2020: 1,388,193 trips, each with its start time, length, fare, tip and pickup and drop-off areas.</p>
+  </section>
+  <section class="block" aria-labelledby="found-t">
+    <h2 id="found-t">What I found</h2>
+    <div class="stat-grid cols-2">
+      <article class="stat-card"><p class="stat-num">−56.3%</p><p class="stat-text">trips in 2020 vs 2019 (966,346 → 421,847)</p></article>
+      <article class="stat-card"><p class="stat-num">12,612</p><p class="stat-text">trips in April 2020, against 79,829 in April 2019</p></article>
+      <article class="stat-card"><p class="stat-num">$36.51</p><p class="stat-text">average trip total from O'Hare, about three times other top areas</p></article>
+      <article class="stat-card"><p class="stat-num">237,605</p><p class="stat-text">trips from Near North Side, the busiest pickup area</p></article>
+    </div>
+    <p class="chart-title" id="t-monthly-trips">Monthly trips, 2019 vs 2020</p>
+    <div class="chart-box h340"><canvas data-chart="monthly-trips" data-title="Monthly trips, 2019 vs 2020" aria-labelledby="t-monthly-trips"></canvas></div>
+    <p class="chart-note">Trips fell sharply from March 2020 and stayed far below 2019 for the rest of the year.</p>
+    <p class="chart-title" id="t-tip-share">Tip as a share of the fare, 2019 vs 2020</p>
+    <div class="chart-box h340"><canvas data-chart="tip-share" data-title="Tip as a share of the fare, 2019 vs 2020" aria-labelledby="t-tip-share"></canvas></div>
+    <p class="chart-note">Passengers tipped less during the pandemic: the tip share dropped to 2.9% in April 2020.</p>
+    <p class="chart-title" id="t-pickup-areas">Top 10 pickup areas by trips</p>
+    <div class="chart-box h420"><canvas data-chart="pickup-areas" data-title="Top 10 pickup areas by trips" aria-labelledby="t-pickup-areas"></canvas></div>
+  </section>
+  <section class="block" aria-labelledby="prac-t">
+    <h2 id="prac-t">What I practiced</h2>
+    <p>Working with dates (year, month, day of week, hour), monthly groupby, and Plotly charts: bar, line, scatter, 3D scatter, sunburst and treemap. (The charts on this page are redrawn from my results.)</p>
+    <p class="key-code-label">Key code</p>
+    <pre class="code-block" tabindex="0" aria-label="Key code (scrollable)"><code>df_monthly = (df.groupby(["year", "month"], as_index=False)
+                .agg({"start": "count", "tip": "sum", "fare": "sum"})
+                .rename(columns={"start": "num_trips"}))
+df_monthly["tip_pct"] = df_monthly["tip"] / df_monthly["fare"]</code></pre>
+  </section>
+  <p class="fine-print">Data: City of Chicago Data Portal, Transportation Network Providers – Trips (about 1% random sample of 2019–2020, prepared for the course).</p>
+  <nav class="page-nav" aria-label="Project navigation">
+    <a class="back" href="airbnb-washington-dc.html">← Previous: 05 Airbnb listings in Washington, DC</a>
+    <a class="back" href="../index.html#projects">Next: All projects →</a>
+  </nav>
 </div>
 </main>
 <footer class="site-footer"><div class="wrap"><p>© 2026 Jaqueline Chavez Ruiz · MS in Business Analytics, University of Illinois</p></div></footer>
+<script src="../assets/js/vendor/chart.umd.js?v=3"></script>
+<script src="../assets/js/case-charts.js?v=3"></script>
 <script src="../assets/js/site.js?v=3"></script>
 </body>
 </html>

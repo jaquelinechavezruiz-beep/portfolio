@@ -400,3 +400,32 @@ h1, h2, h3, .display {
   .schema-box ul.cols { grid-auto-flow: row; grid-template-rows: none; grid-template-columns: 1fr; }
   .schema-box ul.cols li:nth-child(n+8) { border-left: 0; }
 }
+
+/* ---- Project 03 additions ---- */
+.subtitle { font-size: 1.15rem; font-weight: 500; color: var(--muted); margin: -4px 0 18px; max-width: 40rem; }
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; gap: 12px; max-width: 46rem; }
+.steps li {
+  counter-increment: step; position: relative; background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 20px 16px 68px; margin: 0;
+}
+.steps li::before {
+  content: counter(step); position: absolute; left: 20px; top: 8px;
+  font-family: var(--font-display); font-weight: 800; font-size: 2.4rem; line-height: 1.15; color: var(--heading);
+}
+.reg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.reg-card { position: relative; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; padding: 30px 22px 22px; }
+.reg-card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--bar, var(--d1)); }
+.reg-card:nth-child(2) { --bar: var(--d2); }
+.reg-card:nth-child(3) { --bar: var(--d5); }
+.reg-card h3 { font-size: 1.5rem; line-height: 1.1; margin: 0 0 12px; }
+.reg-card .figure { font-family: var(--font-display); font-weight: 800; font-size: 2.1rem; line-height: 1.2; color: var(--text); margin: 0 0 8px; }
+.reg-card .figure small { display: inline-block; font-family: var(--font-body); font-size: 0.75rem; font-weight: 600; color: var(--muted); margin-right: 6px; letter-spacing: 0.04em; }
+.reg-card p { margin: 0; font-size: 0.875rem; color: var(--muted); max-width: none; }
+.reg-card .figure + p { margin-top: 4px; }
+.block .shock-chart-box { height: 400px; }
+.figure-frame { margin: 24px 0 0; }
+.figure-frame figcaption { font-size: 0.8125rem; color: var(--muted); margin-top: 8px; }
+.result { font-weight: 700; color: var(--heading); white-space: nowrap; }
+@media (max-width: 900px) { .reg-grid { grid-template-columns: 1fr; } }
+.ratio-16x9 { aspect-ratio: 16 / 9; }
+.stat-card .stat-num { text-transform: none; }

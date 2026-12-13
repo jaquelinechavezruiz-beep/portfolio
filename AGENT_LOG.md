@@ -143,3 +143,19 @@
 - Page 01 now has the same section style as the other project pages: the large "Key findings" heading and the decorative "03" count are gone, and the data credit sits above the navigation like on the other pages.
 - On the home page the project and Beyond card links are measured as small, but the whole card is clickable, so I left them.
 - The CAR chart image on page 03 is a white image from your slides; it looks bright in dark mode.
+
+## Round 9 — 2026-12-13 (second design round)
+
+**What was asked:** remove the About photo frame and rebalance the layout, justify body paragraphs, add LinkedIn and email icons, and make sure page 01 has its "KEY FINDINGS" heading.
+
+**What changed**
+- About: the "Photo (optional)" frame is gone. Text column is now about 70 characters per line; a side card "At a glance" holds Program, Languages and Contact (moved from the text column so nothing is repeated). On tablet and phone the card goes below the text.
+- Body paragraphs are justified with `hyphens: auto` (all pages already have `lang="en"`). Under 640px they are left-aligned. Headings, captions, notes, stat cards, tables, lists, tags, cards and code blocks are untouched.
+- LinkedIn and envelope inline SVG icons (`aria-hidden`, `currentColor`, 1.25em) in "Let's connect" and in the About card. Links are 44px tall.
+- Page 01: the "Key findings" heading was already in place (no change needed).
+- CSS cache version `?v=6`.
+
+**Things to check**
+- Only the home page and About have a "Let's connect" block; the other pages' footers have only the copyright line. I did not add one.
+- Justified text on desktop: look for loose lines in narrow columns (Travel/Concerts text beside photos).
+- Icon colours in dark mode, and the About card on a phone.

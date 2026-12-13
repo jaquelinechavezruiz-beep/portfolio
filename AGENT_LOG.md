@@ -99,3 +99,22 @@
 - I kept straight quotes and apostrophes as you typed them.
 - The Travel page has no "Keep reading" row because you only asked for one on the first-semester page.
 - The home page's Beyond cards still show their previous descriptions and labels; I did not change the home page this round.
+
+## Round 7 — 2026-12-13
+
+**What was asked:** use the 23 uploaded photos and images, move them out of the repo root, and replace the matching placeholders.
+
+**Note:** the photos were uploaded by Jaqueline directly to `main` (in the repo root), already resized to at most 1600px with metadata and GPS removed. I did not take or edit the photos.
+
+**What changed**
+- Moved the 23 files with `git mv`: `assets/img/travel/` (15 photos), `assets/img/concerts/` (4), `assets/img/campus/` (1) and `assets/img/projects/` (3 screenshots/chart). Nothing is left in the root.
+- Home: the 4 strip photos, plus the Travel, Concerts and First semester card photos.
+- Travel, Concerts and First semester pages: all placeholders replaced with photos. The old labels became the images' alt text, using your descriptions.
+- Project 01: the two screenshots. Project 03: the CAR path chart, with the caption you gave.
+- Every image has `width`/`height` and `loading="lazy"` (the four home strip photos load immediately). Photos use `object-fit: cover`; the screenshots and the chart use `contain` so nothing is cut off. The 2×2 phone layout for the strip is unchanged.
+- All pages now load the stylesheet as `style.css?v=4` so browsers fetch the new version.
+
+**Things to check**
+- Portrait photos are cropped in the landscape frames. I positioned two so the subject stays visible (the Washington Monument keeps its top; the LOVE sculpture is at the bottom of its frame). Look at the other crops and tell me which ones to adjust.
+- I scanned all 23 files for EXIF, GPS and XMP data and found none.
+- The CAR chart from the slides uses its own colors (blue and orange), not the site palette.

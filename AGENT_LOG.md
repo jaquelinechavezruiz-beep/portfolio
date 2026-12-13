@@ -82,3 +82,20 @@
 - On page 06 the bottom navigation has only "← Previous: 05" and "Next: All projects →" (both a back and a next link would go to the same place).
 - Page 04's second chart starts its axis at 0, so the five bars look almost equal, which matches the small differences in the data.
 - On phones, line-chart month labels show every second month so they do not overlap.
+
+## Round 6 — 2026-12-13
+
+**What was asked:** build the three "Beyond the classroom" pages (Travel, Concerts, My first semester at Illinois) as warmer personal posts, using the provided text exactly.
+
+**What changed**
+- `beyond/travel.html`: big title, intro, and one section per place (Champaign, Chicago, New York, Philadelphia, Washington, D.C.) with a date line, your text and a group of 3 photo placeholders.
+- `beyond/concerts.html`: intro and one section per concert (title, details line, your text, one "Concert hall" photo placeholder).
+- `beyond/first-semester.html`: title, "December 2026", a wide "Campus photo" placeholder, your five paragraphs in a narrow readable column (about 65–70 characters per line), and a "Keep reading" row linking to Travel and Concerts.
+- `assets/css/style.css`: styles for the post layout. On desktop the photo and text alternate sides; on phones the photo goes above the text.
+- Text is as you wrote it; I fixed no typos because I found none. Travel and Concerts are highlighted in the nav on their pages, and each page has "← Back to home" at the top and bottom.
+
+**Things to check**
+- Photo placeholder labels come from your text (for example "Trees", "Brooklyn Bridge", "Rocky Steps") or are a generic "{city} photo". Change them freely when you add photos; each frame has a TODO comment.
+- I kept straight quotes and apostrophes as you typed them.
+- The Travel page has no "Keep reading" row because you only asked for one on the first-semester page.
+- The home page's Beyond cards still show their previous descriptions and labels; I did not change the home page this round.
